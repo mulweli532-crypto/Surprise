@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story - Valentine's Adventure</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .game-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* LEVELS SCREEN */
+        .levels-screen {
+            text-align: center;
+            animation: fadeIn 1s ease;
+            padding: 20px 0;
+        }
+
+        .level-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .level-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff6b6b;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+        }
+
+        .level-card.locked {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .level-card.completed {
+            border-color: #4CAF50;
+        }
+
+        .level-number {
+            font-size: 2.5em;
+            background: linear-gradient(45deg, #ff6b6b, #ffafbd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .level-title {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .level-description {
+            color: #b0b0b0;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+
+        .lock-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5em;
+            color: #ff6b6b;
+        }
+
+        .check-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5em;
+            color: #4CAF50;
+        }
+
+        /* LEVEL 1 - MEMORY GAME */
+        .memory-game {
+            display: none;
+            animation: fadeIn 0.5s ease;
+            padding: 80px 0 40px 0;
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 30px auto;
+            max-width: 500px;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: linear-gradient(45deg, #1e3c72, #2a5298);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2em;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+            position: relative;
+        }
+
+        .memory-card.flipped {
+            transform: rotateY(180deg);
+            background: linear-gradient(45deg, #ff6b6b, #ffafbd);
+        }
+
+        .memory-card.matched {
+            background: linear-gradient(45deg, #4CAF50, #8BC34A);
+            transform: scale(0.95);
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.5);
+        }
+
+        /* LEVEL 2 - LOVE QUIZ */
+        .quiz-game {
+            display: none;
+            animation: fadeIn 0.5s ease;
+            padding: 80px 0 40px 0;
+        }
+
+        .quiz-question {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            font-size: 1.2em;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid transparent;
+            border-radius: 10px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-size: 1.1em;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255, 107, 107, 0.1);
+            border-color: #ff6b6b;
+            transform: scale(1.02);
+        }
+
+        .quiz-option.selected {
+            background: rgba(255, 107, 107, 0.2);
+            border-color: #ff6b6b;
+        }
+
+        .quiz-option.correct {
+            background: rgba(76, 175, 80, 0.2);
+            border-color: #4CAF50;
+            animation: pulse 0.5s ease;
+        }
+
+        .quiz-option.wrong {
+            background: rgba(244, 67, 54, 0.2);
+            border-color: #f44336;
+        }
+
+        .quiz-option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        /* LEVEL 3 - HEART COLLECTOR */
+        .heart-collector {
+            display: none;
+            animation: fadeIn 0.5s ease;
+            padding: 80px 0 40px 0;
+        }
+
+        .collector-game {
+            position: relative;
+            height: 400px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 30px 0;
+        }
+
+        .collector-heart {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #ff6b6b;
+            transform: rotate(45deg);
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            animation: floatHeart 2s infinite ease-in-out;
+        }
+
+        .collector-heart::before,
+        .collector-heart::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #ff6b6b;
+            border-radius: 50%;
+        }
+
+        .collector-heart::before {
+            top: -20px;
+            left: 0;
+        }
+
+        .collector-heart::after {
+            top: 0;
+            left: -20px;
+        }
+
+        .collector-heart:hover {
+            transform: rotate(45deg) scale(1.2);
+        }
+
+        .collector-score {
+            font-size: 1.3em;
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+        }
+
+        /* LEVEL 4 - FINAL QUESTION */
+        .final-level {
+            display: none;
+            animation: fadeIn 1s ease;
+            padding: 80px 0 40px 0;
+        }
+
+        .final-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .love-letter {
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin: 30px 0;
+            color: #ffffff;
+            text-align: left;
+            background: rgba(255, 107, 107, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #ff6b6b;
+        }
+
+        .final-question {
+            font-size: 2.5em;
+            margin: 40px 0;
+            background: linear-gradient(45deg, #ff6b6b, #ffafbd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .final-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .final-btn {
+            padding: 20px 50px;
+            font-size: 1.5em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            min-width: 200px;
+        }
+
+        #yesFinal {
+            background: linear-gradient(45deg, #4CAF50, #8BC34A);
+            color: white;
+        }
+
+        #noFinal {
+            background: linear-gradient(45deg, #f44336, #ff9800);
+            color: white;
+            position: relative;
+        }
+
+        #yesFinal:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.3);
+        }
+
+        #noFinal:hover {
+            transform: scale(1.05);
+        }
+
+        /* DATE INVITATION */
+        .date-invitation {
+            display: none;
+            animation: fadeIn 1s ease;
+            padding: 80px 0 40px 0;
+            text-align: center;
+        }
+
+        .date-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .date-card::before {
+            content: '💘';
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+        }
+
+        .date-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .date-title {
+            font-size: 3em;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ff6b6b, #ffafbd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        .date-details {
+            background: rgba(255, 107, 107, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            border-left: 5px solid #ff6b6b;
+            text-align: left;
+        }
+
+        .date-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .date-detail:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .date-icon {
+            font-size: 2em;
+            margin-right: 20px;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .date-text {
+            flex: 1;
+        }
+
+        .date-text h3 {
+            margin-bottom: 5px;
+            color: #ff6b6b;
+        }
+
+        .date-text p {
+            color: #b0b0b0;
+        }
+
+        .rsvp-section {
+            margin-top: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+        }
+
+        .rsvp-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .rsvp-btn {
+            padding: 15px 40px;
+            font-size: 1.3em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            min-width: 180px;
+        }
+
+        #acceptDate {
+            background: linear-gradient(45deg, #4CAF50, #8BC34A);
+            color: white;
+        }
+
+        #suggestChange {
+            background: linear-gradient(45deg, #2196F3, #03A9F4);
+            color: white;
+        }
+
+        .date-confirmation {
+            display: none;
+            margin-top: 40px;
+            padding: 30px;
+            background: rgba(76, 175, 80, 0.1);
+            border-radius: 15px;
+            border-left: 5px solid #4CAF50;
+        }
+
+        .date-confirmation h2 {
+            color: #4CAF50;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        /* COMMON ELEMENTS */
+        .level-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 0 10px;
+        }
+
+        .level-header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ff6b6b, #ffafbd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .level-header p {
+            color: #b0b0b0;
+            font-size: 1.2em;
+        }
+
+        .progress-bar {
+            height: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b6b, #ffafbd);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 107, 107, 0.2);
+        }
+
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* ANIMATIONS */
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px #ff6b6b, 0 0 20px #ff6b6b;
+            }
+            to {
+                text-shadow: 0 0 20px #ff9aa2, 0 0 30px #ff9aa2;
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes floatHeart {
+            0%, 100% { transform: rotate(45deg) translateY(0); }
+            50% { transform: rotate(45deg) translateY(-10px); }
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-100px) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        @keyframes slideInFromRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 20px;
+            background: #ff6b6b;
+            top: -20px;
+            animation: confettiFall 3s linear infinite;
+        }
+
+        /* SCROLLBAR STYLING */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #ff6b6b, #ffafbd);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(45deg, #ff9aa2, #ffd3b6);
+        }
+
+        /* MOBILE OPTIMIZATIONS */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .game-container {
+                padding: 0;
+            }
+            
+            .memory-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+            
+            .quiz-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .final-buttons,
+            .rsvp-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .final-btn,
+            .rsvp-btn {
+                min-width: 150px;
+                padding: 15px 30px;
+                font-size: 1.2em;
+            }
+            
+            .final-question,
+            .date-title {
+                font-size: 2em;
+            }
+            
+            .level-card {
+                padding: 20px;
+            }
+            
+            .level-number {
+                font-size: 2em;
+            }
+            
+            .level-title {
+                font-size: 1.5em;
+            }
+            
+            .collector-game {
+                height: 300px;
+            }
+            
+            .back-btn {
+                top: 10px;
+                left: 10px;
+                padding: 8px 15px;
+                font-size: 0.9em;
+            }
+            
+            .date-detail {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .date-icon {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+            
+            /* Ensure content doesn't get cut off */
+            .memory-game,
+            .quiz-game,
+            .heart-collector,
+            .final-level,
+            .date-invitation {
+                padding-bottom: 100px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .memory-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+            }
+            
+            .memory-card {
+                font-size: 1.5em;
+            }
+            
+            .quiz-option {
+                padding: 15px;
+                min-height: 70px;
+            }
+            
+            .final-question,
+            .date-title {
+                font-size: 1.8em;
+            }
+            
+            .love-letter {
+                padding: 15px;
+                font-size: 1.1em;
+            }
+            
+            .date-card {
+                padding: 20px;
+            }
+            
+            .date-details {
+                padding: 20px;
+            }
+        }
+
+        /* ADDITIONAL MOBILE FIXES */
+        @media (max-height: 700px) {
+            .collector-game {
+                height: 300px;
+            }
+            
+            .level-header h1 {
+                font-size: 2em;
+            }
+            
+            .final-question {
+                font-size: 2em;
+                margin: 20px 0;
+            }
+        }
+
+        /* TOUCH DEVICE OPTIMIZATIONS */
+        @media (hover: none) and (pointer: coarse) {
+            .level-card:hover {
+                transform: none;
+            }
+            
+            .quiz-option:hover {
+                transform: none;
+                background: rgba(255, 255, 255, 0.05);
+            }
+            
+            .final-btn:hover,
+            .rsvp-btn:hover {
+                transform: none;
+            }
+            
+            /* Better touch targets */
+            .memory-card,
+            .quiz-option,
+            .collector-heart {
+                cursor: pointer;
+                -webkit-tap-highlight-color: transparent;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <!-- LEVEL SELECTION SCREEN -->
+        <div class="levels-screen" id="levelsScreen">
+            <div class="level-header">
+                <h1>💖 Our Love Adventure 💖</h1>
+                <p>Complete all levels to unlock the final question!</p>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="globalProgress"></div>
+            </div>
+            
+            <!-- LEVEL 1 -->
+            <div class="level-card" id="level1" onclick="startLevel(1)">
+                <div class="level-number">01</div>
+                <h2 class="level-title">Memory of Us</h2>
+                <p class="level-description">Match our special moments together</p>
+                <div class="check-icon" style="display: none;">✓</div>
+            </div>
+            
+            <!-- LEVEL 2 -->
+            <div class="level-card locked" id="level2" onclick="startLevel(2)">
+                <div class="level-number">02</div>
+                <h2 class="level-title">Love Quiz</h2>
+                <p class="level-description">Test how well you know us</p>
+                <div class="lock-icon">🔒</div>
+                <div class="check-icon" style="display: none;">✓</div>
+            </div>
+            
+            <!-- LEVEL 3 -->
+            <div class="level-card locked" id="level3" onclick="startLevel(3)">
+                <div class="level-number">03</div>
+                <h2 class="level-title">Heart Collector</h2>
+                <p class="level-description">Collect all the love you deserve</p>
+                <div class="lock-icon">🔒</div>
+                <div class="check-icon" style="display: none;">✓</div>
+            </div>
+            
+            <!-- LEVEL 4 -->
+            <div class="level-card locked" id="level4" onclick="startLevel(4)">
+                <div class="level-number">04</div>
+                <h2 class="level-title">The Final Question</h2>
+                <p class="level-description">The most important question of all</p>
+                <div class="lock-icon">🔒</div>
+                <div class="check-icon" style="display: none;">✓</div>
+            </div>
+        </div>
+
+        <!-- LEVEL 1: MEMORY GAME -->
+        <div class="memory-game" id="level1Game">
+            <button class="back-btn" onclick="backToLevels()">← Back</button>
+            <div class="level-header">
+                <h1>Memory of Us 💭</h1>
+                <p>Match all pairs to continue our story!</p>
+            </div>
+            <div class="memory-grid" id="memoryGrid"></div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="level1Progress"></div>
+            </div>
+            <p style="text-align: center; margin-top: 20px;">Matched: <span id="matchedPairs">0</span>/6</p>
+        </div>
+
+        <!-- LEVEL 2: LOVE QUIZ -->
+        <div class="quiz-game" id="level2Game">
+            <button class="back-btn" onclick="backToLevels()">← Back</button>
+            <div class="level-header">
+                <h1>Our Love Quiz ❤️</h1>
+                <p>Answer these questions about us!</p>
+            </div>
+            <div id="quizContent"></div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="level2Progress"></div>
+            </div>
+            <p style="text-align: center; margin-top: 20px; margin-bottom: 20px;">
+                Score: <span id="quizScore">0</span>/5 | 
+                <button onclick="resetQuiz()" style="background: rgba(255,107,107,0.2); color: white; border: 2px solid #ff6b6b; padding: 8px 20px; border-radius: 20px; cursor: pointer; margin-left: 20px;">Restart Quiz</button>
+            </p>
+        </div>
+
+        <!-- LEVEL 3: HEART COLLECTOR -->
+        <div class="heart-collector" id="level3Game">
+            <button class="back-btn" onclick="backToLevels()">← Back</button>
+            <div class="level-header">
+                <h1>Heart Collector 💕</h1>
+                <p>Collect 20 hearts in 30 seconds!</p>
+            </div>
+            <div class="collector-game" id="collectorGame">
+                <div class="collector-score">Hearts: <span id="heartCount">0</span>/20 | Time: <span id="timer">30</span>s</div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="level3Progress"></div>
+            </div>
+        </div>
+
+        <!-- LEVEL 4: FINAL QUESTION -->
+        <div class="final-level" id="level4Game">
+            <button class="back-btn" onclick="backToLevels()">← Back</button>
+            <div class="final-container">
+                <h1 style="font-size: 3em; margin-bottom: 20px;">💘</h1>
+                <h2>My Dearest Love,</h2>
+                
+                <div class="love-letter">
+                    <p>Through all the levels you've completed, each one represents a part of our journey together.</p>
+                    <p>The memories we've made, the things we've learned about each other, and all the love we've shared...</p>
+                    <p>Every moment with you has been magical, and I can't imagine my life without you in it.</p>
+                    <p>You make me happier than I ever thought possible, and I want to spend every day making you feel just as loved.</p>
+                </div>
+                
+                <div class="final-question">
+                    Will you be my Valentine? 💕
+                </div>
+                
+                <div class="final-buttons">
+                    <button class="final-btn" id="yesFinal">YES! Forever 💖</button>
+                    <button class="final-btn" id="noFinal">No</button>
+                </div>
+                
+                <div id="finalMessage" style="display: none; margin-top: 30px; font-size: 1.5em; color: #ff6b6b;">
+                    💘 You've made me the happiest person in the world! I love you! 💘
+                </div>
+            </div>
+        </div>
+
+        <!-- DATE INVITATION -->
+        <div class="date-invitation" id="dateInvitation">
+            <button class="back-btn" onclick="backToLevels()">← Back</button>
+            <div class="date-card">
+                <div class="date-content">
+                    <h1 class="date-title">💖 Valentine's Date Invitation 💖</h1>
+                    <p style="font-size: 1.3em; margin-bottom: 30px; color: #ffb7b2;">
+                        Now that you've said YES, let me show you how special this Valentine's Day will be!
+                    </p>
+                    
+                    <div class="date-details">
+                        <div class="date-detail">
+                            <div class="date-icon">📅</div>
+                            <div class="date-text">
+                                <h3>Date & Time</h3>
+                                <p id="dateTime">Wednesday, February 14th, 2024 at 7:00 PM</p>
+                            </div>
+                        </div>
+                        
+                        <div class="date-detail">
+                            <div class="date-icon">📍</div>
+                            <div class="date-text">
+                                <h3>Location</h3>
+                                <p id="location">The Romantic Garden Restaurant<br>
+                                   <small>123 Love Street, Heart City</small></p>
+                            </div>
+                        </div>
+                        
+                        <div class="date-detail">
+                            <div class="date-icon">🎭</div>
+                            <div class="date-text">
+                                <h3>Special Surprise</h3>
+                                <p>A magical evening filled with your favorite things:<br>
+                                   <small>Candlelit dinner • Live jazz music • Stargazing • A special gift</small></p>
+                            </div>
+                        </div>
+                        
+                        <div class="date-detail">
+                            <div class="date-icon">💌</div>
+                            <div class="date-text">
+                                <h3>My Promise</h3>
+                                <p>I'll pick you up at 6:30 PM<br>
+                                   <small>Dress code: Whatever makes you feel most beautiful</small></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="rsvp-section">
+                        <h2 style="margin-bottom: 20px; color: #ff6b6b;">Will you join me for this special Valentine's date?</h2>
+                        
+                        <div class="rsvp-buttons">
+                            <button class="rsvp-btn" id="acceptDate">Absolutely! I Can't Wait! 💕</button>
+                            <button class="rsvp-btn" id="suggestChange">Let's Discuss Details 💬</button>
+                        </div>
+                    </div>
+                    
+                    <div class="date-confirmation" id="dateConfirmation">
+                        <h2>🎉 Date Confirmed! 🎉</h2>
+                        <p style="font-size: 1.2em; margin-bottom: 15px;">
+                            Perfect! I'm counting down the minutes until our Valentine's date!
+                        </p>
+                        <p style="margin-bottom: 15px;">
+                            I'll send you all the details and can't wait to see you looking beautiful.
+                        </p>
+                        <p style="font-size: 1.1em; color: #ffb7b2;">
+                            Get ready for the most romantic night of your life! 💘
+                        </p>
+                        <p style="margin-top: 20px; font-style: italic;">
+                            PS: Check your phone in a few minutes for a surprise message from me! 📱
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CELEBRATION EFFECTS -->
+    <div class="celebration" id="celebration"></div>
+
+    <script>
+        // Game State
+        const gameState = {
+            currentLevel: 0,
+            completedLevels: [false, false, false, false],
+            level1Score: 0,
+            level2Score: 0,
+            level3Score: 0,
+            dateAccepted: false
+        };
+
+        // Date Configuration - CUSTOMIZE THESE FOR YOUR DATE!
+        const dateDetails = {
+            date: "Saturday, February 14th, 2026",
+            time: "2:00 PM",
+            location: "Secrete location",
+            pickupTime: "1:30 PM",
+            specialElements: ["Love", "Lunch", "kisses", "A special gift"],
+            dressCode: "Whatever makes you feel most beautiful"
+        };
+
+        // Quiz Questions - Customize these for your relationship!
+        const quizQuestions = [
+            {
+                question: "What was the date we first met?",
+                options: ["19 December ", "20 December", "21 December", "22 December"],
+                correct: 2,
+                answer: 2
+            },
+            {
+                question: "What's our favorite thing to do together?",
+                options: ["kissing", "Go on adventures", "Talk for hours", "Everything with you"],
+                correct: 4,
+                answer: 4
+            },
+            {
+                question: "What makes me smile the most?",
+                options: ["Your jokes", "Your kindness", "Your presence", "Everything about you"],
+                correct: 3,
+                answer: 3
+            },
+            {
+                question: "What's the most romantic place we've been?",
+                options: ["That restaurant", "That park", "That beach", "Anywhere with you"],
+                correct: 3,
+                answer: 3
+            },
+            {
+                question: "What do I love most about you?",
+                options: ["Your smile", "Your heart", "Your mind", "All of you"],
+                correct: 3,
+                answer: 3
+            }
+        ];
+
+        // Initialize the game
+        function initGame() {
+            updateLevelsDisplay();
+            createMemoryGame();
+            setupQuiz();
+            setupScrollBehavior();
+            updateDateDetails();
+        }
+
+        // Update date details with configured values
+        function updateDateDetails() {
+            document.getElementById('dateTime').textContent = `${dateDetails.date} at ${dateDetails.time}`;
+            document.getElementById('location').innerHTML = 
+                `${dateDetails.location}<br><small>${dateDetails.address}</small>`;
+        }
+
+        // Setup proper scroll behavior
+        function setupScrollBehavior() {
+            window.scrollTo(0, 0);
+            document.body.style.overflowX = 'hidden';
+            document.body.style.overflowY = 'auto';
+        }
+
+        // Update levels display based on completion
+        function updateLevelsDisplay() {
+            const completedCount = gameState.completedLevels.filter(Boolean).length;
+            const progressPercent = (completedCount / 4) * 100;
+            document.getElementById('globalProgress').style.width = `${progressPercent}%`;
+            
+            for (let i = 1; i <= 4; i++) {
+                const card = document.getElementById(`level${i}`);
+                const lockIcon = card.querySelector('.lock-icon');
+                const checkIcon = card.querySelector('.check-icon');
+                
+                if (i === 1 || gameState.completedLevels[i-2]) {
+                    card.classList.remove('locked');
+                    if (lockIcon) lockIcon.style.display = 'none';
+                    
+                    if (gameState.completedLevels[i-1]) {
+                        card.classList.add('completed');
+                        if (checkIcon) checkIcon.style.display = 'block';
+                    }
+                }
+            }
+            
+            setTimeout(() => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 100);
+        }
+
+        // Start a level
+        function startLevel(level) {
+            const card = document.getElementById(`level${level}`);
+            if (card.classList.contains('locked')) return;
+            
+            gameState.currentLevel = level;
+            
+            // Hide all game screens
+            document.getElementById('levelsScreen').style.display = 'none';
+            document.getElementById('level1Game').style.display = 'none';
+            document.getElementById('level2Game').style.display = 'none';
+            document.getElementById('level3Game').style.display = 'none';
+            document.getElementById('level4Game').style.display = 'none';
+            document.getElementById('dateInvitation').style.display = 'none';
+            
+            // Show selected level
+            switch(level) {
+                case 1:
+                    document.getElementById('level1Game').style.display = 'block';
+                    break;
+                case 2:
+                    document.getElementById('level2Game').style.display = 'block';
+                    setupQuiz();
+                    break;
+                case 3:
+                    document.getElementById('level3Game').style.display = 'block';
+                    startHeartCollector();
+                    break;
+                case 4:
+                    document.getElementById('level4Game').style.display = 'block';
+                    setupFinalQuestion();
+                    break;
+            }
+            
+            setTimeout(() => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 100);
+        }
+
+        // Back to levels screen
+        function backToLevels() {
+            document.getElementById('levelsScreen').style.display = 'block';
+            document.getElementById('level1Game').style.display = 'none';
+            document.getElementById('level2Game').style.display = 'none';
+            document.getElementById('level3Game').style.display = 'none';
+            document.getElementById('level4Game').style.display = 'none';
+            document.getElementById('dateInvitation').style.display = 'none';
+            
+            if (window.heartCollectorInterval) {
+                clearInterval(window.heartCollectorInterval);
+                window.heartCollectorInterval = null;
+            }
+            
+            updateLevelsDisplay();
+            setupScrollBehavior();
+        }
+
+        // Show date invitation
+        function showDateInvitation() {
+            document.getElementById('levelsScreen').style.display = 'none';
+            document.getElementById('level1Game').style.display = 'none';
+            document.getElementById('level2Game').style.display = 'none';
+            document.getElementById('level3Game').style.display = 'none';
+            document.getElementById('level4Game').style.display = 'none';
+            document.getElementById('dateInvitation').style.display = 'block';
+            
+            // Animate the date invitation
+            const dateCard = document.querySelector('.date-card');
+            dateCard.style.animation = 'slideInFromRight 0.8s ease';
+            
+            setTimeout(() => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 100);
+        }
+
+        // LEVEL 1: Memory Game
+        function createMemoryGame() {
+            const symbols = ['💕', '🌟', '🌹', '🎁', '💌', '✨', '💕', '🌟', '🌹', '🎁', '💌', '✨'];
+            const grid = document.getElementById('memoryGrid');
+            grid.innerHTML = '';
+            
+            symbols.sort(() => Math.random() - 0.5);
+            
+            symbols.forEach((symbol, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.symbol = symbol;
+                card.dataset.index = index;
+                card.innerHTML = '?';
+                
+                card.addEventListener('click', () => flipCard(card));
+                grid.appendChild(card);
+            });
+            
+            gameState.flippedCards = [];
+            gameState.matchedPairs = 0;
+        }
+
+        function flipCard(card) {
+            if (card.classList.contains('flipped') || card.classList.contains('matched') || gameState.flippedCards.length >= 2) {
+                return;
+            }
+            
+            card.classList.add('flipped');
+            card.textContent = card.dataset.symbol;
+            gameState.flippedCards.push(card);
+            
+            if (gameState.flippedCards.length === 2) {
+                setTimeout(checkMatch, 500);
+            }
+        }
+
+        function checkMatch() {
+            const [card1, card2] = gameState.flippedCards;
+            
+            if (card1.dataset.symbol === card2.dataset.symbol) {
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                gameState.matchedPairs++;
+                
+                document.getElementById('matchedPairs').textContent = gameState.matchedPairs;
+                document.getElementById('level1Progress').style.width = `${(gameState.matchedPairs / 6) * 100}%`;
+                
+                if (gameState.matchedPairs === 6) {
+                    setTimeout(() => {
+                        gameState.completedLevels[0] = true;
+                        alert('🎉 Level 1 Complete! You remembered all our special moments!');
+                        backToLevels();
+                    }, 500);
+                }
+            } else {
+                card1.classList.remove('flipped');
+                card2.classList.remove('flipped');
+                card1.textContent = '?';
+                card2.textContent = '?';
+            }
+            
+            gameState.flippedCards = [];
+        }
+
+        // LEVEL 2: Love Quiz
+        function setupQuiz() {
+            const quizContent = document.getElementById('quizContent');
+            quizContent.innerHTML = '';
+            
+            quizQuestions.forEach((question, questionIndex) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'quiz-question';
+                questionDiv.dataset.questionIndex = questionIndex;
+                
+                const optionsHTML = question.options.map((option, optionIndex) => {
+                    return `
+                        <div class="quiz-option" 
+                             data-question="${questionIndex}" 
+                             data-option="${optionIndex}"
+                             onclick="selectAnswer(${questionIndex}, ${optionIndex})">
+                            ${option}
+                        </div>
+                    `;
+                }).join('');
+                
+                questionDiv.innerHTML = `
+                    <h3>Question ${questionIndex + 1}</h3>
+                    <p>${question.question}</p>
+                    <div class="quiz-options">
+                        ${optionsHTML}
+                    </div>
+                `;
+                
+                quizContent.appendChild(questionDiv);
+            });
+            
+            gameState.quizAnswers = Array(quizQuestions.length).fill(null);
+            gameState.level2Score = 0;
+            updateQuizDisplay();
+        }
+
+        function selectAnswer(questionIndex, optionIndex) {
+            if (gameState.quizAnswers[questionIndex] !== null) return;
+            
+            const questionDiv = document.querySelector(`[data-question-index="${questionIndex}"]`);
+            const options = questionDiv.querySelectorAll('.quiz-option');
+            
+            gameState.quizAnswers[questionIndex] = optionIndex;
+            
+            const isCorrect = optionIndex === quizQuestions[questionIndex].correct;
+            
+            options.forEach(option => {
+                option.classList.add('disabled');
+                option.style.pointerEvents = 'none';
+            });
+            
+            const selectedOption = questionDiv.querySelector(`[data-option="${optionIndex}"]`);
+            selectedOption.classList.add('selected');
+            
+            if (isCorrect) {
+                selectedOption.classList.add('correct');
+                gameState.level2Score++;
+            } else {
+                selectedOption.classList.add('wrong');
+                const correctOption = questionDiv.querySelector(`[data-option="${quizQuestions[questionIndex].correct}"]`);
+                correctOption.classList.add('correct');
+            }
+            
+            updateQuizDisplay();
+            
+            const allAnswered = gameState.quizAnswers.every(answer => answer !== null);
+            if (allAnswered) {
+                setTimeout(() => {
+                    if (gameState.level2Score === 5) {
+                        gameState.completedLevels[1] = true;
+                        alert(`🎉 Perfect score ${gameState.level2Score}/5! You know us so well!`);
+                        backToLevels();
+                    } else {
+                        const tryAgain = confirm(`You scored ${gameState.level2Score}/5. Would you like to try again?`);
+                        if (tryAgain) {
+                            resetQuiz();
+                        } else {
+                            backToLevels();
+                        }
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetQuiz() {
+            setupQuiz();
+        }
+
+        function updateQuizDisplay() {
+            document.getElementById('quizScore').textContent = gameState.level2Score;
+            const progress = (gameState.level2Score / quizQuestions.length) * 100;
+            document.getElementById('level2Progress').style.width = `${progress}%`;
+        }
+
+        // LEVEL 3: Heart Collector
+        function startHeartCollector() {
+            const gameArea = document.getElementById('collectorGame');
+            gameArea.innerHTML = '<div class="collector-score">Hearts: <span id="heartCount">0</span>/20 | Time: <span id="timer">30</span>s</div>';
+            
+            window.heartsCollected = 0;
+            window.timeLeft = 30;
+            
+            updateHeartCollectorDisplay();
+            
+            if (window.heartCollectorInterval) {
+                clearInterval(window.heartCollectorInterval);
+            }
+            
+            window.heartCollectorInterval = setInterval(() => {
+                if (window.timeLeft <= 0) return;
+                
+                createCollectorHeart();
+                
+                window.timeLeft--;
+                updateHeartCollectorDisplay();
+                
+                if (window.timeLeft <= 0) {
+                    clearInterval(window.heartCollectorInterval);
+                    setTimeout(checkHeartCollectorResult, 500);
+                }
+            }, 1000);
+        }
+
+        function createCollectorHeart() {
+            const gameArea = document.getElementById('collectorGame');
+            const heart = document.createElement('div');
+            heart.className = 'collector-heart';
+            
+            const x = Math.random() * (gameArea.offsetWidth - 40);
+            const y = Math.random() * (gameArea.offsetHeight - 40);
+            
+            heart.style.left = `${x}px`;
+            heart.style.top = `${y}px`;
+            
+            heart.addEventListener('click', () => {
+                window.heartsCollected++;
+                updateHeartCollectorDisplay();
+                heart.remove();
+                createExplosion(x + 20, y + 20);
+                
+                if (window.heartsCollected >= 20) {
+                    clearInterval(window.heartCollectorInterval);
+                    setTimeout(() => {
+                        gameState.completedLevels[2] = true;
+                        alert('🎉 Amazing! You collected all the love!');
+                        backToLevels();
+                    }, 500);
+                }
+            });
+            
+            gameArea.appendChild(heart);
+            
+            setTimeout(() => {
+                if (heart.parentNode) {
+                    heart.remove();
+                }
+            }, 3000);
+        }
+
+        function updateHeartCollectorDisplay() {
+            document.getElementById('heartCount').textContent = window.heartsCollected || 0;
+            document.getElementById('timer').textContent = window.timeLeft || 30;
+            
+            const progress = Math.min(((window.heartsCollected || 0) / 20) * 100, 100);
+            document.getElementById('level3Progress').style.width = `${progress}%`;
+        }
+
+        function checkHeartCollectorResult() {
+            if ((window.heartsCollected || 0) >= 20) {
+                gameState.completedLevels[2] = true;
+                setTimeout(() => {
+                    alert('🎉 Amazing! You collected all the love!');
+                    backToLevels();
+                }, 500);
+            } else {
+                setTimeout(() => {
+                    if (confirm(`You collected ${window.heartsCollected || 0} hearts. Try again to collect 20?`)) {
+                        startHeartCollector();
+                    } else {
+                        backToLevels();
+                    }
+                }, 500);
+            }
+        }
+
+        // LEVEL 4: Final Question
+        function setupFinalQuestion() {
+            const yesBtn = document.getElementById('yesFinal');
+            const noBtn = document.getElementById('noFinal');
+            const finalMessage = document.getElementById('finalMessage');
+            
+            yesBtn.onclick = function() {
+                finalMessage.style.display = 'block';
+                yesBtn.style.display = 'none';
+                noBtn.style.display = 'none';
+                createCelebration();
+                
+                gameState.completedLevels[3] = true;
+                
+                setTimeout(() => {
+                    alert('💘 You completed our love adventure! I love you! 💘');
+                    setTimeout(() => {
+                        showDateInvitation();
+                    }, 1500);
+                }, 2000);
+            };
+            
+            let noBtnClickCount = 0;
+            noBtn.onmouseover = function() {
+                noBtnClickCount++;
+                const container = document.querySelector('.final-container');
+                const maxX = container.offsetWidth - noBtn.offsetWidth;
+                const maxY = container.offsetHeight - noBtn.offsetHeight;
+                
+                const randomX = Math.random() * maxX;
+                const randomY = Math.random() * maxY;
+                
+                noBtn.style.position = 'absolute';
+                noBtn.style.left = `${randomX}px`;
+                noBtn.style.top = `${randomY}px`;
+                
+                if (noBtnClickCount >= 3) {
+                    noBtn.style.transform = 'scale(0.8)';
+                    noBtn.innerHTML = 'Maybe...';
+                }
+            };
+            
+            noBtn.onclick = function() {
+                if (noBtnClickCount >= 5) {
+                    alert("I know you're just playing hard to get! 💖");
+                    yesBtn.click();
+                } else {
+                    alert("Try again! I know you want to say YES! 💕");
+                }
+            };
+            
+            // Setup date invitation buttons
+            const acceptBtn = document.getElementById('acceptDate');
+            const changeBtn = document.getElementById('suggestChange');
+            const confirmation = document.getElementById('dateConfirmation');
+            
+            acceptBtn.onclick = function() {
+                gameState.dateAccepted = true;
+                acceptBtn.style.display = 'none';
+                changeBtn.style.display = 'none';
+                confirmation.style.display = 'block';
+                createCelebration();
+                
+                setTimeout(() => {
+                    alert("🎉 Perfect! Get ready for an unforgettable Valentine's date! 💕\n\nI'll send you all the details soon!");
+                    confirmation.scrollIntoView({ behavior: 'smooth' });
+                }, 500);
+            };
+            
+            changeBtn.onclick = function() {
+                // Customize this message based on how you want to handle date changes
+                const message = "No problem at all! 💬\n\nLet's chat about what would make this date perfect for you.\n\nI'll text you in a moment so we can plan the perfect Valentine's Day together! 💕";
+                alert(message);
+                
+                // Still show confirmation but with a different message
+                gameState.dateAccepted = true;
+                acceptBtn.style.display = 'none';
+                changeBtn.style.display = 'none';
+                confirmation.style.display = 'block';
+                confirmation.innerHTML = `
+                    <h2>💬 Let's Chat! 💬</h2>
+                    <p style="font-size: 1.2em; margin-bottom: 15px;">
+                        Perfect! I love that you want to help plan our special day!
+                    </p>
+                    <p style="margin-bottom: 15px;">
+                        I'll send you a message in a few minutes so we can plan the perfect Valentine's date together.
+                    </p>
+                    <p style="font-size: 1.1em; color: #ffb7b2;">
+                        Can't wait to create the perfect romantic evening with you! 💘
+                    </p>
+                    <p style="margin-top: 20px; font-style: italic;">
+                        Check your phone for my message! 📱
+                    </p>
+                `;
+                confirmation.scrollIntoView({ behavior: 'smooth' });
+            };
+        }
+
+        // Celebration effects
+        function createCelebration() {
+            const celebration = document.getElementById('celebration');
+            celebration.innerHTML = '';
+            
+            for (let i = 0; i < 150; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.background = getRandomColor();
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    confetti.style.width = Math.random() * 15 + 5 + 'px';
+                    confetti.style.height = Math.random() * 25 + 10 + 'px';
+                    celebration.appendChild(confetti);
+                }, i * 20);
+            }
+        }
+
+        function createExplosion(x, y) {
+            const celebration = document.getElementById('celebration');
+            for (let i = 0; i < 8; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'fixed';
+                particle.style.left = `${x}px`;
+                particle.style.top = `${y}px`;
+                particle.style.width = '8px';
+                particle.style.height = '8px';
+                particle.style.background = getRandomColor();
+                particle.style.borderRadius = '50%';
+                particle.style.pointerEvents = 'none';
+                
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 40 + 20;
+                const duration = Math.random() * 400 + 400;
+                
+                const animation = particle.animate([
+                    { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                    { transform: `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px) scale(0)`, opacity: 0 }
+                ], {
+                    duration: duration,
+                    easing: 'ease-out'
+                });
+                
+                animation.onfinish = () => particle.remove();
+                celebration.appendChild(particle);
+            }
+        }
+
+        function getRandomColor() {
+            const colors = ['#ff6b6b', '#ff9aa2', '#ffb7b2', '#ffd3b6', '#a8e6cf', '#dcedc1', '#ffaaa5', '#ff8b94'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        // Start the game when page loads
+        window.onload = initGame;
+    </script>
+</body>
+</html>
